@@ -1,0 +1,9 @@
+{
+  "name": "@rijoya/contracts",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "echo 'contracts build not configured yet'",
+    "test": "echo 'contracts tests not configured yet'"
+  }
+}

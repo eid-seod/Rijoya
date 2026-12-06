@@ -1,0 +1,10 @@
+{
+  "name": "@rijoya/api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "echo 'api scaffold: NestJS will be added in phase 2'",
+    "build": "echo 'api build not configured yet'",
+    "test": "echo 'api tests not configured yet'"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "@rijoya/web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "echo 'web scaffold: Next.js will be added in phase 2'",
+    "build": "echo 'web build not configured yet'",
+    "test": "echo 'web tests not configured yet'"
+  }
+}
