@@ -8,12 +8,15 @@
     "db:check": "tsx src/check-db.ts",
     "db:generate": "drizzle-kit generate --config drizzle.config.ts",
     "db:migrate": "tsx src/migrate.ts",
-    "test": "echo 'api tests not configured yet'"
+    "test:unit": "tsx --test src/modules/identity/password.test.ts",
+    "test": "pnpm test:unit"
   },
   "dependencies": {
+    "argon2": "^0.45.2",
     "dotenv": "^18.0.10",
     "drizzle-orm": "^0.45.4",
-    "pg": "^8.23.1"
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
