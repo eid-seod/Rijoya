@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: rijoya-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: rijoya
+      POSTGRES_USER: rijoya
+      POSTGRES_PASSWORD: rijoya
+    ports:
+      - "5432:5432"
+    volumes:
+      - rijoya-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rijoya -d rijoya"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  rijoya-postgres-data:
