@@ -6,15 +6,19 @@
     "dev": "echo 'api scaffold: NestJS will be added in a later phase'",
     "build": "tsc -p tsconfig.json",
     "db:check": "tsx src/check-db.ts",
+    "db:generate": "drizzle-kit generate --config drizzle.config.ts",
+    "db:migrate": "tsx src/migrate.ts",
     "test": "echo 'api tests not configured yet'"
   },
   "dependencies": {
     "dotenv": "^18.0.10",
+    "drizzle-orm": "^0.45.4",
     "pg": "^8.23.1"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
     "@types/pg": "^8.23.1",
+    "drizzle-kit": "^0.31.11",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
   }
