@@ -1,6 +1,6 @@
-# API Shell — Phase 6
+# API Shell — Phase 7
 
-The API now runs on NestJS with Fastify.
+The API runs on NestJS with Fastify.
 
 ```bash
 pnpm --filter @rijoya/api build
@@ -8,10 +8,12 @@ pnpm --filter @rijoya/api start
 curl http://localhost:3000/health
 ```
 
-Expected response:
+Endpoints currently registered:
 
-```json
-{"status":"ok","service":"rijoya-api"}
+```text
+GET  /health
+POST /api/v1/auth/register
+POST /api/v1/auth/login
 ```
 
-This phase intentionally does not register authentication, database modules, or business controllers.
+Authentication endpoints require PostgreSQL for valid registration and login requests. Invalid payloads can be validated without database access.

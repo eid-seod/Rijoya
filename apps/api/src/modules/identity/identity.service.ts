@@ -10,14 +10,21 @@ export type SafeUser = {
   email: string;
   phone: string | null;
   status: "active" | "suspended" | "pending";
+  roles: string[];
 };
 
-function safeUser(user: typeof users.$inferSelect): SafeUser {
+async function getRoles(userId: string): Promise<string[]> {
+  const rows = await database.select({ role: userRoles.role }).from(userRoles).where(eq(userRoles.userId, userId));
+  return rows.map((row) => row.role);
+}
+
+async function safeUser(user: typeof users.$inferSelect): Promise<SafeUser> {
   return {
     id: user.id,
     email: user.email,
     phone: user.phone,
     status: user.status,
+    roles: await getRoles(user.id),
   };
 }
 
@@ -41,7 +48,13 @@ export async function registerCustomer(input: RegisterCustomerInput): Promise<Sa
     }
 
     await tx.insert(userRoles).values({ userId: user.id, role: "customer" });
-    return safeUser(user);
+    return {
+      id: user.id,
+      email: user.email,
+      phone: user.phone,
+      status: user.status,
+      roles: ["customer"],
+    };
   });
 }
 
