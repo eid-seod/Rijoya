@@ -1,6 +1,7 @@
 import { Module } from "@nestjs/common";
 import { JwtModule } from "@nestjs/jwt";
 import { AuthController } from "./auth.controller.js";
+import { JwtAuthGuard } from "./jwt-auth.guard.js";
 
 @Module({
   imports: [
@@ -10,5 +11,6 @@ import { AuthController } from "./auth.controller.js";
     }),
   ],
   controllers: [AuthController],
+  providers: [JwtAuthGuard],
 })
 export class AuthModule {}

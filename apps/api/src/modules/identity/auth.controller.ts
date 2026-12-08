@@ -5,14 +5,18 @@ import {
   ForbiddenException,
   HttpCode,
   HttpStatus,
+  Get,
   Post,
   UnauthorizedException,
   Body,
+  Req,
+  UseGuards,
 } from "@nestjs/common";
 import { JwtService } from "@nestjs/jwt";
 import { IdentityError } from "./identity.errors.js";
 import { authenticate, registerCustomer } from "./identity.service.js";
 import { loginSchema, registerCustomerSchema } from "./identity.schema.js";
+import { JwtAuthGuard, type AuthenticatedRequest } from "./jwt-auth.guard.js";
 
 @Controller("api/v1/auth")
 export class AuthController {
@@ -47,6 +51,12 @@ export class AuthController {
     } catch (error) {
       this.throwIdentityError(error);
     }
+  }
+
+  @Get("me")
+  @UseGuards(JwtAuthGuard)
+  me(@Req() request: AuthenticatedRequest) {
+    return { user: request.user };
   }
 
   private throwIdentityError(error: unknown): never {

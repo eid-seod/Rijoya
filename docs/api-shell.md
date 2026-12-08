@@ -14,6 +14,7 @@ Endpoints currently registered:
 GET  /health
 POST /api/v1/auth/register
 POST /api/v1/auth/login
+GET  /api/v1/auth/me
 ```
 
-Authentication endpoints require PostgreSQL for valid registration and login requests. Invalid payloads can be validated without database access.
+Registration and login require PostgreSQL for valid requests. The `me` endpoint requires a valid JWT in the `Authorization` header and currently returns its verified claims without a database lookup.
